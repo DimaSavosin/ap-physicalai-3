@@ -29,9 +29,12 @@ def train_step(model, optimizer, obs_batch, action_batch):
       5) шаг оптимизатора (``optimizer.step``).
     Верните значение loss как число (``loss.item()``).
     """
-    raise NotImplementedError(
-        "Реализуйте train_step — один шаг обучения BC (см. Урок 5)."
-    )
+    optimizer.zero_grad()
+    predictions = model(obs_batch)
+    loss = nn.functional.mse_loss(predictions, action_batch)
+    loss.backward()
+    optimizer.step()
+    return loss.item()
 
 
 def parse_args():
